@@ -1,0 +1,325 @@
+<!doctype html>
+<html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ulquiorra Schiffer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..600&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#17161c;--ink2:#4a4756;--ash:#eceaf1;--line:#17161c1f;--green:#17603f;--blue:#7fd3ee;--e:cubic-bezier(.2,.7,.2,1)}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{font:400 17px/1.55 Archivo,Arial,sans-serif;color:var(--ink);background:var(--ash);-webkit-font-smoothing:antialiased}
+h1,h2{font-weight:500;font-stretch:62%;line-height:.94;letter-spacing:-.01em;word-spacing:.08em;text-wrap:balance}
+h2{font-size:clamp(44px,6vw,80px)}
+p{max-width:52ch}
+button{font:500 16px/1 Archivo,Arial,sans-serif;color:inherit;border:0;background:none;cursor:pointer;touch-action:manipulation}
+:focus-visible{outline:3px solid var(--green);outline-offset:3px}
+.dark :focus-visible{outline-color:var(--blue)}
+.btn{min-height:48px;padding:0 24px;border-radius:8px;background:var(--ink);color:#fff;transition:background-color .15s var(--e),transform .1s var(--e)}
+.btn:hover{background:#33303d}.btn:active{transform:scale(.97)}
+.dark .btn{background:var(--ash);color:var(--ink)}.dark .btn:hover{background:#fff}
+.wrap{max-width:1280px;margin:auto;padding:0 32px}
+.num{font-variant-numeric:tabular-nums}
+
+.hero{position:relative;height:max(100svh,640px);overflow:hidden;background:linear-gradient(#31313d,#3b3b47 15%,#9293a5 80%,#a7a5bb);color:#f4f2f8}
+.hero .bg{position:absolute;right:0;top:0;height:100%;width:min(100%,94svh);object-fit:cover;object-position:50% 0;-webkit-mask:linear-gradient(90deg,#0000,#000 28%);mask:linear-gradient(90deg,#0000,#000 28%)}
+.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#17161cb8,#17161c00 62%);pointer-events:none}
+.hero .wrap{position:relative;z-index:2;height:100%;display:flex;flex-direction:column;pointer-events:none}.hero nav{pointer-events:auto}
+#ulq{position:absolute;z-index:1;right:0;top:12%;width:min(60%,70svh);height:88%;border-radius:12px}
+.say{margin-bottom:40px;min-height:56px;max-width:36ch}.say b{display:block;font-weight:500;color:#8fe0bd}
+.seg{padding:0;position:relative;background:#000;overflow:hidden;height:min(100svh,76vw);min-height:560px}
+.seg img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:30% 30%}
+.seg .dim{filter:grayscale(1) brightness(.2)}
+.seg .lit{clip-path:circle(var(--r,7%) at var(--cx,34%) var(--cy,48%));transition:clip-path 1.1s var(--e)}
+.seg.open .lit{--r:150%}
+.seg .box{position:absolute;right:max(32px,calc(50vw - 608px));bottom:48px;width:min(420px,calc(100% - 40px));padding:24px;border-radius:12px;background:#17161c;color:#f0eef5}.seg .box h2{font-size:clamp(40px,4.4vw,60px)}.seg .box p{margin:16px 0 24px}
+nav{display:flex;gap:24px;align-items:center;padding:24px 0}nav b{font-weight:500;margin-right:16px}nav a{color:inherit;text-decoration:none;min-height:44px;display:flex;align-items:center}nav a:hover{text-decoration:underline;text-underline-offset:6px}
+.hero .txt{margin:auto 0;padding-bottom:32px}h1{font-size:clamp(72px,min(12vw,24svh),184px);margin-left:-.02em}
+.txt p{margin:24px 0 0;font-size:19px;max-width:36ch}
+
+section{padding:128px 0}
+.dark{background:var(--ink);color:#f0eef5}.dark p{color:#b5b1c2}
+.ash{padding:0;position:relative;overflow:hidden}
+.ash .wrap{display:grid;grid-template-columns:5fr 7fr;align-items:center;gap:32px;min-height:100svh}
+.ash p{margin:24px 0 32px}
+canvas{display:block}
+#dust{width:100%;height:min(86svh,760px);touch-action:pan-y;cursor:crosshair}
+
+.flex{background:#0f2b3a;color:#eaf6fb;overflow:hidden}
+.flex .wrap{display:grid;grid-template-columns:7fr 5fr;gap:64px;align-items:center}
+.stage{border-radius:12px;overflow:hidden;background:#bbbacf}
+#arm{width:100%;height:auto}
+#gh{font-stretch:75%;font-weight:600;min-height:2.9em;font-size:clamp(36px,3.9vw,56px)}
+.flex p{color:#b4d0dc;margin:24px 0}
+.flex .btn{background:var(--blue);color:#08202c;user-select:none;-webkit-user-select:none}.flex .btn:hover{background:#a5e2f5}
+.flex :focus-visible{outline-color:#fff}
+.meter{height:8px;border-radius:4px;background:#ffffff24;margin:32px 0 8px;overflow:hidden}
+.meter i{display:block;height:100%;background:var(--blue);transform:scaleX(0);transform-origin:0 0}
+.row{display:flex;justify-content:space-between;gap:16px}
+.reply{min-height:108px;border-top:1px solid #ffffff2b;padding-top:16px;margin-top:24px}
+.reply b{font-weight:500;color:var(--blue);display:block}
+
+.stare{text-align:left}
+.eyes{height:clamp(140px,22vw,280px);border-radius:12px;margin-bottom:32px;background:74% 21.5%/310% auto}
+.stare .cols{display:grid;grid-template-columns:7fr 5fr;gap:64px;align-items:start}
+.stare p{margin:24px 0 32px;color:var(--ink2)}
+.time{font-size:clamp(72px,9vw,136px);line-height:.9;font-stretch:62%;font-weight:500}
+#taunt{min-height:54px;margin:16px 0 0}
+
+.file{border-top:1px solid var(--line)}
+.head{display:flex;justify-content:space-between;align-items:end;gap:32px;flex-wrap:wrap;margin-bottom:48px}
+.tabs{display:flex;gap:4px;padding:4px;border-radius:12px;background:#17161c14}
+.tabs button{min-height:44px;padding:0 20px;border-radius:8px;transition:background-color .15s var(--e)}
+.tabs [aria-pressed=true]{background:var(--ink);color:#fff}
+dl{display:grid;grid-template-columns:repeat(12,1fr)}
+dl div{grid-column:span 4;padding:24px 24px 24px 0;border-top:1px solid var(--line)}
+dl .big{grid-column:span 6}
+dt{color:var(--ink2);font-size:15px}dd{margin:4px 0 0;font-size:22px;line-height:1.3}
+.big dd{font-size:clamp(40px,5vw,64px);font-stretch:62%;font-weight:500;line-height:1.05}
+.grimm .big dd{font-stretch:112%;font-size:clamp(30px,4vw,54px)}
+#note{margin-top:24px;color:var(--ink2)}
+footer{padding:32px 0 48px;color:var(--ink2);font-size:15px}
+
+.forms{margin-bottom:24px;display:inline-flex}.dark .tabs{background:#ffffff1a}.dark .tabs [aria-pressed=true]{background:var(--ash);color:var(--ink)}
+.panel[hidden]{display:none}.panel{min-height:560px}
+#rx{position:relative;display:block;width:100%;aspect-ratio:1156/1000;max-height:560px;border-radius:12px;overflow:hidden;background:#fff;padding:0;margin-bottom:32px}
+#rx img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}#rx i{position:absolute;top:0;height:100%;border-right:3px solid #fff;box-sizing:content-box;left:50%;transform:translateX(-50%);aspect-ratio:1156/1000;background:#fff;clip-path:polygon(38% 3%,76% 3%,76% 28%,100% 36%,100% 95%,88% 97%,75% 89.5%,58% 89%,43.5% 84.5%,37% 78%,35.4% 69%,34.6% 45%,36% 28%)}
+#rx.on i{opacity:0}#rx span{position:absolute;right:16px;bottom:16px;padding:14px 20px;border-radius:8px;background:var(--ink);color:#fff}
+
+.q{font-size:clamp(32px,4vw,52px);font-stretch:62%;font-weight:500;line-height:1.05;margin-bottom:32px;max-width:20ch}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:8px}.opts button{min-height:72px;padding:16px 20px;text-align:left;line-height:1.35;border-radius:8px;border:1px solid #17161c40}.opts button:hover{background:#17161c12}
+.file .wrap.two{display:grid;grid-template-columns:8fr 4fr;gap:64px;align-items:center}.bat{width:100%;height:520px;object-fit:cover;object-position:50% 0;border-radius:12px}
+.obruk{background:#efe4cd;color:#3c1a13}.obruk p{color:#6b4335;margin:24px 0 0}
+.stagebox{border-radius:12px;overflow:hidden;margin:48px 0 16px;background:#123f42}#stage{display:block;width:100%;height:auto}
+.acts{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.acts button{min-height:48px;padding:0 20px;border-radius:8px;border:1px solid #3c1a1355}.acts button:hover{background:#3c1a1314}
+.obruk .btn,.acts .btn{background:#a5412a;color:#fff;border:0}.obruk .btn:hover,.acts .btn:hover{background:#8a3421}.obruk :focus-visible{outline-color:#17615e}
+#cap{min-height:32px;margin:0 0 16px;font-size:19px;color:#3c1a13}
+.game{padding-top:0}.game h2{font-size:clamp(36px,4.4vw,60px)}#gc{width:100%;aspect-ratio:2/1;height:auto;border-radius:12px;touch-action:none;cursor:ew-resize}
+.credits a{color:inherit}.credits p{max-width:none;margin-top:8px}
+@media(max-width:800px){
+.wrap{padding:0 20px}section{padding:80px 0}
+nav{gap:16px;font-size:15px}nav b{display:none}.hero .bg{width:100%;-webkit-mask:none;mask:none}.hero:after{background:linear-gradient(#17161ce6,#17161c00 18%,#17161c00 34%,#17161ce0 78%)}#ulq{width:100%;height:50%}.hero .txt{margin:auto 0 0;padding-bottom:16px}.say{margin-bottom:24px}.seg{height:auto;min-height:0;padding-bottom:32px}.seg img{height:72vw;inset:0 0 auto}.seg .box{position:relative;right:auto;bottom:auto;margin:76vw 20px 0}h1{font-size:26vw}
+.opts,.file .wrap.two{grid-template-columns:1fr}.bat{max-height:300px}.panel{min-height:0}#gc{aspect-ratio:1/1}.stagebox{margin-left:-20px;margin-right:-20px;border-radius:0}#stage{width:150%;margin-left:-25%}
+.ash .wrap{grid-template-columns:1fr;padding-top:80px;min-height:0}#dust{height:440px}
+.flex .wrap,.stare .cols{grid-template-columns:1fr;gap:32px}
+dl div,dl .big{grid-column:span 12}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style></head><body>
+
+<header class="hero"><img class="bg" src="@SEG@" alt="Hilal önünde kanatlarını açmış Ulquiorra, göğsünde boşluk"><button id="ulq" aria-label="Ulquiorra'yla konuş"></button>
+ <div class="wrap"><nav aria-label="Bölümler"><b>Hueco Mundo'dan notlar</b><a href="#dosya">Dosya</a><a href="#flex">Flex</a><a href="#oyunlar">Etkinlikler</a><a href="#obruk">Obruk</a></nav>
+ <div class="txt"><h1>Ulquiorra<br>Schiffer</h1><p>Dördüncü Espada. Göğsündeki boşluğu saklamaya hiç uğraşmadı</p></div>
+ <div class="say" id="say" aria-live="polite"><b>Ulquiorra</b><span>Dokunmadan da bakabilirsin</span></div></div></header>
+
+<main>
+<section class="seg" id="seg"><img class="dim" src="@KANAT@" alt=""><img class="lit" src="@KANAT@" alt="Segunda Etapa hâlinde öne eğilmiş, pençeli Ulquiorra">
+ <div class="box"><h2>Segunda Etapa</h2><p>Karanlıkta imleci gezdir, ne beklediğini parça parça gör. Hazırsan tamamını aç.</p><button class="btn" id="open" style="background:#f0eef5;color:#17161c">Serbest bırak</button></div></section>
+<section class="ash dark"><div class="wrap">
+ <div><h2>Dokunduğun yer küle dönüyor</h2><p>İmleci ya da parmağını üzerinde gezdir, küller sonra yerine döner. Şekli değiştirirsen aynı küller yeni resmi kurar.</p>
+ <div class="tabs forms"><button data-f="0" aria-pressed="true">Hilal</button><button data-f="1" aria-pressed="false">Kanatlar</button><button data-f="2" aria-pressed="false">Boynuz</button></div><br><button class="btn" id="blow">Küle çevir</button></div>
+ <canvas id="dust" role="img" aria-label="Kül taneciklerinden oluşan, şekil değiştiren resim"></canvas>
+</div></section>
+
+<section class="file" id="dosya"><div class="wrap two"><div id="file">
+ <div class="head"><h2>Espada dosyası</h2><div class="tabs"><button data-k="u" aria-pressed="true">Ulquiorra</button><button data-k="g" aria-pressed="false">Grimmjow</button></div></div>
+ <dl id="dl"></dl><p id="note"></p>
+</div><img class="bat" id="dp" src="@ULQ@" alt="Ulquiorra"></div></section>
+<section class="flex" id="flex"><div class="wrap">
+ <div class="stage"><canvas id="arm" width="560" height="512" role="img" aria-label="Flex yapan Grimmjow"></canvas></div>
+ <div><h2 id="gh">Grimmjow araya girdi</h2><p>Düğmeye art arda bas, kolu şişsin. Bırakırsan iner ve bunu kişisel algılar.</p>
+  <button class="btn" id="pump">Kası şişir</button>
+  <div class="meter"><i id="bar"></i></div><div class="row num"><span id="lvl">Isınıyor</span><span id="pct">%0</span></div>
+  <div class="reply" aria-live="polite"><b id="who">Ulquiorra</b><span id="rep">Yine mi başladın</span></div></div>
+</div></section>
+
+<section class="stare" id="oyunlar"><div class="wrap">
+ <div class="head"><h2>Etkinlikler</h2><div class="tabs" id="gt"><button data-p="0" aria-pressed="true">Bakışma</button><button data-p="1" aria-pressed="false">Refleks</button><button data-p="2" aria-pressed="false">Test</button></div></div>
+ <div class="panel"><div class="eyes" role="img" aria-label="Ulquiorra'nın yeşil gözleri"></div>
+ <div class="cols"><div><div class="q">Gözünü kaçıran kaybeder</div><p>Başlattıktan sonra hiçbir şeye dokunma. Fareyi oynatırsan, kaydırırsan ya da tuşa basarsan biter. Grimmjow dikkatini dağıtmaya çalışacak.</p><button class="btn" id="go">Bakışmayı başlat</button></div>
+ <div><div class="time num" id="time">0,0</div><div class="num" id="best" style="margin-top:16px">Henüz rekor yok</div><p id="taunt" aria-live="polite"></p></div></div></div>
+ <div class="panel" hidden><button id="rx"><img src="@SON@" alt=""><i></i><span>Başlamak için bas</span></button>
+ <div class="cols"><div><div class="q">Sonído refleksi</div><p>Espada bir adımda gözden kaybolur. Grimmjow'un arkasında belirdiği an bas. Erken basarsan sayılmaz.</p></div><div><div class="time num" id="rms">0</div><div style="margin-top:16px">milisaniye</div><p id="rv" aria-live="polite">En iyi süren burada duracak</p></div></div></div>
+ <div class="panel" hidden id="test" aria-live="polite"></div>
+</div></section>
+<section class="obruk" id="obruk"><div class="wrap"><h2>Obruk, tuz çobanı</h2><p>Bu sayfa için tasarladığım özgün bir karakter. Kafası pişmiş toprak bir testi, sırtında keçe kepenek var. Sürüsü tek kuzudan oluşuyor, adı Topak.</p>
+ <div class="stagebox"><svg id="stage" viewBox="0 0 1200 560" role="img" aria-label="Tuz çölünde duran Obruk ve tuz kuzusu Topak">
+<rect width="1200" height="560" fill="#123f42"/>
+<g id="stars" fill="#f3e3b8"></g>
+<path fill="#1b5552" d="M0 330 130 268 250 300 400 232 560 306 700 262 880 318 1010 250 1200 312V560H0z"/>
+<path fill="#0e3335" d="M0 372 180 340 420 366 660 338 900 368 1200 344V560H0z"/>
+<path fill="#e8dbc0" d="M0 418Q300 396 620 412T1200 402V560H0z"/>
+<path fill="none" stroke="#c9b994" stroke-width="3" d="M40 470 150 452 240 478 372 456 470 486 620 462 760 492 900 460 1030 484 1170 462M150 452 128 424M372 456 398 420M620 462 598 420M900 460 928 414M240 478 214 548M470 486 498 552M760 492 736 552M1030 484 1064 550"/>
+<ellipse id="light" cx="600" cy="480" rx="230" ry="46" fill="#ffd27a" opacity="0"/>
+<g id="lamb"><g id="lambB">
+ <path d="M-26-14v16M-10-12v16M12-12v16M26-14v16" stroke="#46606a" stroke-width="7" stroke-linecap="round"/>
+ <path fill="#fffaf0" d="M-44-28-34-58-8-70 20-64 42-44 38-18 6-8-30-12z"/><path fill="#d3dfda" d="M-44-28-8-34 6-8-30-12zM20-64 42-44 38-18 14-36z"/>
+ <path fill="#46606a" d="M36-66 60-60 66-42 50-32 36-42z"/><path d="M38-62 28-72" stroke="#46606a" stroke-width="7" stroke-linecap="round"/><circle cx="54" cy="-50" r="3.5" fill="#ffd27a"/></g></g>
+<g id="ob">
+ <g id="fL"><path fill="#5b2d20" d="M-58-26h34v22q0 6-6 6h-36q-6 0-4-8 2-8 12-10z"/></g><g id="fR"><path fill="#5b2d20" d="M24-26h34v10q10 2 12 10 2 8-4 8H30q-6 0-6-6z"/></g>
+ <g id="bodyG">
+  <g id="aR"><path fill="#b8893a" d="M-12-6h24l8 78q0 14-20 14t-20-14z"/><circle cy="88" r="15" fill="#c4573a"/><path id="staff" d="M0 150V-120q0-34 28-34t26 30" fill="none" stroke="#5b2d20" stroke-width="10" stroke-linecap="round"/></g>
+  <path fill="#e0ac4c" d="M-78-196Q-118-190-124-168L-132-30Q-130-12-108-14 0 2 108-14 130-12 132-30L124-168Q118-190 78-196z"/>
+  <path fill="#b8893a" d="M60-196Q118-190 124-168L132-30Q130-12 108-14L78-11Q92-110 60-196z"/>
+  <path d="M0-188V-6" stroke="#5b2d20" stroke-width="5"/>
+  <path fill="none" stroke="#17615e" stroke-width="7" stroke-linejoin="round" d="M-128-52-104-74-80-52-56-74-32-52-10-74M10-74 32-52 56-74 80-52 104-74 128-52"/>
+  <path fill="#c4573a" d="M-66-140l18-20 18 20-18 20zM30-140l18-20 18 20-18 20z"/>
+  <g id="aL"><path fill="#cf9a40" d="M-12-6h24l8 78q0 14-20 14t-20-14z"/><circle cy="88" r="15" fill="#c4573a"/><circle id="held" cy="106" r="11" fill="#ffd27a" opacity="0"/></g>
+  <g id="head"><path fill="#c4573a" d="M-62-190Q-92-300-34-322L-22-346H22L34-322Q92-300 62-190Q0-172-62-190z"/><path fill="#9c3f2b" d="M22-346 34-322Q92-300 62-190L34-184Q66-290 8-346z"/><path fill="#5b2d20" d="M-28-356h56v14h-56z"/>
+   <path d="M-10-350q-6-34-34-40M4-352q4-30-2-52M14-350q10-24 34-30" fill="none" stroke="#17615e" stroke-width="6" stroke-linecap="round"/><circle cx="-46" cy="-392" r="8" fill="#e0ac4c"/><circle cx="2" cy="-408" r="9" fill="#e0ac4c"/><circle cx="50" cy="-382" r="8" fill="#e0ac4c"/>
+   <path fill="#3c1a13" d="M-52-262Q0-284 52-262L44-226Q0-210-44-226z"/><g id="eye"><circle id="iris" cy="-245" r="15" fill="#ffd27a"/><circle id="pup" cy="-245" r="6" fill="#c4573a"/></g><path d="M34-322 20-300 32-286" fill="none" stroke="#ffd27a" stroke-width="4"/></g>
+ </g></g>
+<g id="ember" opacity="0"><circle r="24" fill="#ffd27a" opacity=".3"/><circle r="11" fill="#ffd27a"/></g>
+</svg>
+</div><p id="cap" aria-live="polite">İmleci gezdir, gözüyle seni izler</p>
+ <div class="acts"><button class="btn" id="film">Kısa filmi oynat</button><button data-a="wave">Selam ver</button><button data-a="jump">Zıpla</button><button data-a="dance">Dans et</button><button data-a="sleep">Uyut</button></div></div></section>
+<section class="obruk game"><div class="wrap"><div class="head" style="margin-bottom:24px"><h2>Kor topla</h2><div class="num" id="gs">30 saniye, 0 kor</div></div>
+ <canvas id="gc" tabindex="0" role="img" aria-label="Kor toplama oyunu"></canvas><p style="margin:16px 0 24px">Fareyle, parmağınla ya da sol ve sağ ok tuşlarıyla Obruk'u yürüt. Sarı korlar puan kazandırır, beyaz tuz parçaları iki puan götürür.</p><button class="btn" id="gb">Oyunu başlat</button></div></section>
+
+
+</main>
+<footer class="credits"><div class="wrap"><p>Hayran sayfası. Ulquiorra ve Grimmjow, Tite Kubo'nun Bleach serisinden. Replikler bu sayfa için yazıldı. Obruk ve Topak özgün karakterler.</p>
+</div></footer>
+
+<script>
+const $=s=>document.querySelector(s),calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const load=s=>new Promise(r=>{const i=new Image;i.onload=()=>r(i);i.src=s});
+const SRC='@IMG@',CUT='@CUT@',AY=$('.hero .bg').src,BAT=$('.seg .lit').src;$('.eyes').style.backgroundImage=`url(${SRC})`;const press=(q,b)=>document.querySelectorAll(q+' button').forEach(x=>x.setAttribute('aria-pressed',x==b));
+
+/* açılış */
+{const L=['Konuşman bittiyse yoluma devam edeceğim','Beni izlemen sonucu değiştirmez','Grimmjow mu? Birazdan susar','Kalp dediğin şeyi hâlâ göremiyorum'];let n=0;$('#ulq').onclick=()=>$('#say span').textContent=L[n++%4]}
+/* Segunda Etapa */
+{const g=$('#seg');g.onpointermove=g.onpointerdown=e=>{if(g.classList.contains('open')||e.target.closest('.box'))return;const b=g.querySelector('.lit').getBoundingClientRect(),l=g.querySelector('.lit').style;l.transition='none';l.setProperty('--cx',e.clientX-b.left+'px');l.setProperty('--cy',e.clientY-b.top+'px');g.querySelector('.lit').style.setProperty('--r','14%')};
+$('#open').onclick=e=>{const l=g.querySelector('.lit').style,o=g.classList.toggle('open');l.transition='';l.setProperty('--r',o?'150%':'7%');e.target.textContent=o?'Mühürle':'Serbest bırak';g.querySelector('p').textContent=o?'Boynuzlar, pençeler, kanatlar. Mühürlersen yine karanlığa döner.':'Karanlıkta imleci gezdir, ne beklediğini parça parça gör. Hazırsan tamamını aç.'}}
+
+/* kül: üç şekil arasında taşınan aynı tanecikler */
+Promise.all([load(AY),load(BAT),load(CUT)]).then(I=>{
+ const c=$('#dust'),x=c.getContext('2d'),G=330,K=28000;
+ const CR=[[150,0,440,440],[90,60,500,500],0];const F=I.map((img0,n)=>{let img=img0;if(CR[n]){const q=CR[n],t=document.createElement('canvas');t.width=t.height=q[2];t.getContext('2d').drawImage(img0,q[0],q[1],q[2],q[3],0,0,q[2],q[3]);img=t}const o=document.createElement('canvas');o.width=o.height=G;const ox=o.getContext('2d'),r=G/Math.max(img.width,img.height),w=img.width*r,h=img.height*r;ox.drawImage(img,(G-w)/2,n==2?G-h:(G-h)/2,w,h);
+  const d=ox.getImageData(0,0,G,G).data,a=[];for(let j=0;j<G;j+=2)for(let i=0;i<G;i+=2){const k=(j*G+i)*4;if(d[k+3]<200)continue;const b=1.05,v=d[k]+d[k+1]+d[k+2],q=t=>Math.min(255,t*b|0);a.push([i,j,v<90?0xff58464a:(255<<24|q(d[k+2])<<16|q(d[k+1])<<8|q(d[k]))>>>0])}
+  for(let i=a.length;i>1;){const j=Math.random()*i--|0;[a[i],a[j]]=[a[j],a[i]]}return a});
+ const P=[...Array(Math.min(K,Math.max(...F.map(f=>f.length))))].map((_,i)=>{const h=F[0][i%F[0].length];return{h,x:0,y:0,vx:0,vy:0,wait:0}});
+ let w,h,s,X,Y,m=null,on=false,raf=0,D,B,cw,ch,r;
+ const size=()=>{r=Math.min(devicePixelRatio||1,1.5);w=c.clientWidth;h=c.clientHeight;cw=c.width=w*r|0;ch=c.height=h*r|0;D=x.createImageData(cw,ch);B=new Uint32Array(D.data.buffer);s=Math.min(w,h)/G;X=(w-G*s)/2;Y=h-G*s;kick()};
+ const step=()=>{raf=0;B.fill(0);let live=!!m;const R=54,z=Math.ceil(2*s*r);
+  for(const p of P){const hx=X+p.h[0]*s,hy=Y+p.h[1]*s;
+   if(m){const a=hx+p.x-m.x,b=hy+p.y-m.y,q=a*a+b*b;if(q<R*R){const l=Math.sqrt(q)||1,f=(1-l/R)*5;p.vx+=a/l*f+Math.random()-.2;p.vy+=b/l*f-Math.random();p.wait=30+Math.random()*50}}
+   if(p.wait>0){p.wait--;p.vx+=.03;p.vy-=.02;p.vx*=.95;p.vy*=.95}else{p.vx=(p.vx-p.x*.014)*.86;p.vy=(p.vy-p.y*.014)*.86}
+   p.x+=p.vx;p.y+=p.vy;if(Math.abs(p.x)+Math.abs(p.y)>.3||p.wait>0)live=true;else p.x=p.y=0;
+   const a=(hx+p.x)*r|0,b=(hy+p.y)*r|0;if(a<0||b<0||a+z>cw||b+z>ch)continue;for(let v=0;v<z;v++){const o=(b+v)*cw+a;for(let u=0;u<z;u++)B[o+u]=p.h[2]}}
+  x.putImageData(D,0,0);
+  if(live&&on)kick()};
+ const kick=()=>{raf||(raf=requestAnimationFrame(step))};
+ c.onpointermove=c.onpointerdown=e=>{const b=c.getBoundingClientRect();m={x:e.clientX-b.left,y:e.clientY-b.top};kick()};c.onpointerleave=c.onpointercancel=()=>m=null;
+ document.querySelectorAll('.forms button').forEach(b=>b.onclick=()=>{press('.forms',b);const f=F[b.dataset.f];P.forEach((p,i)=>{const n=f[i%f.length];p.x+=(p.h[0]-n[0])*s;p.y+=(p.h[1]-n[1])*s;p.h=n;p.vx+=(Math.random()-.5)*6;p.vy+=(Math.random()-.5)*6;p.wait=Math.random()*24;if(calm)p.x=p.y=p.vx=p.vy=p.wait=0});kick()});
+ $('#blow').onclick=()=>{for(const p of P){const f=calm?2:4+Math.random()*9;p.vx=f*(.4+Math.random());p.vy=-f*Math.random()+1;p.wait=40+p.h[1]/G*70+Math.random()*50}kick()};
+ new IntersectionObserver(e=>{on=e[0].isIntersecting;on&&kick()}).observe(c);addEventListener('resize',size);size()});
+
+/* flex: görselin kendi pikselleri şişiriliyor */
+load(SRC).then(img=>{
+ const c=$('#arm'),x=c.getContext('2d',{willReadFrequently:true}),W=560,H=512,S=512/470;
+ x.drawImage(img,0,692-470,W/S,470,0,0,W,H);const src=x.getImageData(0,0,W,H),out=x.createImageData(W,H);
+ // görsel koordinatı: x, y, yarıçap, güç
+ const B=[[95,560,125,.64],[165,470,95,.46],[395,555,95,.36]].map(b=>[b[0]*S,(b[1]-222)*S,b[2]*S,b[3]]);
+ let t=0,v=0,raf=0,last=0,done=false;
+ const draw=(k)=>{out.data.set(src.data);const a=src.data,o=out.data;
+  for(let y=0;y<H;y++)for(let i=0;i<W;i++){let u=i,q=y,hit=0;
+   for(const[bx,by,r,g]of B){const dx=i-bx,dy=y-by,e=(dx*dx+dy*dy)/(r*r);if(e<1){const f=g*k*(1-e)*(1-e);u-=dx*f;q-=dy*f;hit=1}}
+   if(!hit)continue;u=Math.max(0,Math.min(W-1.01,u));q=Math.max(0,Math.min(H-1.01,q));
+   const X=u|0,Y=q|0,fx=u-X,fy=q-Y,p=(Y*W+X)*4,z=(y*W+i)*4;
+   for(let n=0;n<3;n++)o[z+n]=(a[p+n]*(1-fx)+a[p+4+n]*fx)*(1-fy)+(a[p+W*4+n]*(1-fx)+a[p+W*4+4+n]*fx)*fy}
+  x.putImageData(out,0,0)};
+ const T=[[0,'Isınıyor','Ulquiorra','Yine mi başladın'],[20,'Kol günü','Grimmjow','Gördün mü? Daha ısınmadım bile'],[45,'Gömlek dayanmadı','Ulquiorra','Gömleğin zaten yoktu'],[70,'Pantera kıskandı','Grimmjow','Kralın kolu böyle olur, not al'],[92,'Hueco Mundo titriyor','Ulquiorra','Bitti mi?']];let lv=0;
+ const ui=()=>{const p=Math.round(t);$('#bar').style.transform=`scaleX(${t/100})`;$('#pct').textContent='%'+p;$('#gh').style.fontStretch=75+t*.5+'%';
+  let l=0;T.forEach((r,i)=>{if(t>=r[0])l=i});if(l!=lv){lv=l;$('#lvl').textContent=T[l][1];$('#who').textContent=T[l][2];$('#rep').textContent=T[l][3]}
+  const g=t>=92?'Grimmjow kral benim diyor':'Grimmjow araya girdi';if($('#gh').textContent!=g)$('#gh').textContent=g};
+ const loop=n=>{raf=0;const dt=Math.min(50,n-last)/16.7;last=n;if(n-hold>700)goal=Math.max(0,goal-.35*dt);
+  v=(v+(goal-t)*.09*dt)*Math.pow(.72,dt);t=Math.max(0,Math.min(100,t+v*dt));
+  draw(t/100*(1+(calm?0:Math.sin(n/45)*.05*(t/100))));ui();if(goal>0||t>.2)raf=requestAnimationFrame(loop);else{t=v=0;draw(0);ui()}};
+ let goal=0,hold=0;
+ $('#pump').onclick=()=>{goal=Math.min(100,goal+9);hold=performance.now();if(!raf){last=hold;raf=requestAnimationFrame(loop)}}});
+
+/* bakışma */
+let st=0,iv=0,rec=0;const f1=n=>n.toFixed(1).replace('.',',');
+const TA=[[3,'Hey. Arkanda biri var'],[7,'Ben bunu bir saat yaparım, sıkıldığım için bıraktım'],[12,'Burnun kaşınıyor, değil mi?'],[18,'O göz kırpmıyor, haberin olsun'],[26,'Tamam, etkilendim. Kimseye söyleme'],[40,'Git biraz su iç']];
+const EV=['pointermove','pointerdown','keydown','wheel','touchmove','scroll','blur'];
+const end=e=>{if(!st||performance.now()-st<900||(e.type=='pointermove'&&!e.movementX&&!e.movementY))return;
+ const s=(performance.now()-st)/1000;st=0;clearInterval(iv);EV.forEach(k=>removeEventListener(k,end));rec=Math.max(rec,s);
+ $('#time').textContent=f1(s);$('#best').textContent='Rekorun '+f1(rec)+' saniye';$('#go').textContent='Tekrar dene';
+ $('#taunt').textContent='Ulquiorra: '+(s<7?'Beklediğimden de kısa sürdü':s<20?'Vasat. Yine de Grimmjow\'dan uzun':'Sende incelemeye değer bir şey var')};
+$('#go').onclick=()=>{if(st)return;st=performance.now();$('#taunt').textContent='';$('#go').textContent='Kıpırdama';EV.forEach(k=>addEventListener(k,end,{passive:true}));
+ iv=setInterval(()=>{const s=(performance.now()-st)/1000;$('#time').textContent=f1(s);const a=TA.filter(r=>s>=r[0]).pop();if(a){const m='Grimmjow: '+a[1];if($('#taunt').textContent!=m)$('#taunt').textContent=m}},100)};
+
+/* dosya */
+const D={u:[['Sıra','4. Espada'],['Ölüm biçimi','Boşluk'],['Zanpakutō','Murciélago (yarasa)'],['Boy','169 cm'],['Doğum günü','1 Aralık'],['Bilinen teknikleri','Cero Oscuras, Lanza del Relámpago'],['İkinci serbest bırakma','Segunda Etapa'],['Maske kalıntısı','Başının sol yanında, boynuzlu'],'Segunda Etapa\'ya ulaştığı bilinen tek Espada. Bunu Aizen\'e bile göstermemişti.'],
+g:[['Sıra','6. Espada'],['Ölüm biçimi','Yıkım'],['Zanpakutō','Pantera (panter)'],['Boy','186 cm'],['Doğum günü','31 Temmuz'],['Bilinen teknikleri','Gran Rey Cero, Desgarrón'],['İkinci serbest bırakma','Yok, sormayın'],['Maske kalıntısı','Sağ çenesinde'],'Ulquiorra\'dan 17 cm uzun. Dosyaya bunu kendisi yazdırdı.']};
+const PIC={u:$('#dp').src,g:'@GRIM@'};const show=k=>{$('#dp').src=PIC[k];$('#dp').alt=k=='u'?'Ulquiorra':'Grimmjow';$('#file').classList.toggle('grimm',k=='g');$('#dl').innerHTML=D[k].slice(0,8).map((r,i)=>`<div class="${i<2?'big':''}"><dt>${r[0]}</dt><dd>${r[1]}</dd></div>`).join('');$('#note').textContent=D[k][8];
+ press('#file .tabs',$(`[data-k=${k}]`))};
+document.querySelectorAll('#file .tabs button').forEach(b=>b.onclick=()=>show(b.dataset.k));show('u');
+
+/* etkinlik sekmeleri */
+document.querySelectorAll('#gt button').forEach(b=>b.onclick=()=>{press('#gt',b);document.querySelectorAll('.panel').forEach((p,i)=>p.hidden=i!=b.dataset.p)});
+
+/* refleks */
+{let s=0,t0=0,to=0,best=1/0;const r=$('#rx'),v=$('#rv');
+r.onpointerdown=e=>{e.preventDefault();r.focus();hit()};r.onkeydown=e=>{if((e.key==' '||e.key=='Enter')&&!e.repeat){e.preventDefault();hit()}};r.onclick=e=>{if(e.detail==0&&!e.pointerType)hit()};
+const hit=()=>{if(s==1){clearTimeout(to);s=0;$('#rx span').textContent='Erken bastın, tekrar dene';return}
+ if(s==2){const m=Math.round(performance.now()-t0);s=0;best=Math.min(best,m);r.className='';$('#rx span').textContent='Tekrar için bas';$('#rms').textContent=m;v.textContent=(m<200?'Arkana geçtiğini göremedi':m<280?'Ulquiorra başını çevirdi':m<400?'Grimmjow seni ısınmaya çağırıyor':'Kum taneleri senden hızlı')+'. En iyisi '+best+' ms';return}
+ s=1;$('#rx span').textContent='Bekle';to=setTimeout(()=>{s=2;r.className='on';$('#rx span').textContent='Şimdi';t0=performance.now()},1300+Math.random()*2700)}}
+
+/* test */
+{const Q=[['Kalabalık bir odaya girdin. İlk işin?',['Duvara yaslanıp izlemek','En gürültülü kişiyi bulup daha gürültülü olmak','Çıkışın yerini öğrenmek','Prizleri saymak, belki bir işe yarar']],
+['Biri sana meydan okudu',['Bakıp geçerim','Ceketimi çoktan çıkardım','Keşke hiç konuşmasaydık','Kabul, ama kuralları ben yazarım']],
+['Boş bir pazar günü',['Tavan. Yeterince ilginç','Spor, sonra yine spor','Bir arkadaş arasa iyi olurdu','Çalışan bir şeyi söküp neden çalıştığına bakarım']],
+['Sana en çok ne dokunur?',['Bilmiyorum, araştırıyorum','Küçümsenmek','Herkesin erken gitmesi','Yarım kalmış deney']]],
+R=[['Boşluk','Ulquiorra\'nın ölüm biçimi. Az konuşuyor, çok şey fark ediyorsun.'],['Yıkım','Grimmjow\'un ölüm biçimi. Kapıyı çalmak aklına en son geliyor.'],['Yalnızlık','Starrk\'ın ölüm biçimi. Uyuyor gibi görünürken herkesi kolluyorsun.'],['Delilik','Szayelaporro\'nun ölüm biçimi. Not defterini kimseye göstermemen daha iyi.']];
+const T=$('#test');let i=0,p=[0,0,0,0];const go=()=>{if(i<4){T.innerHTML=`<p class="num" style="margin:0 0 16px">Soru ${i+1} / 4</p><div class="q">${Q[i][0]}</div><div class="opts">${Q[i][1].map((o,n)=>`<button data-n="${n}">${o}</button>`).join('')}</div>`;
+ T.querySelectorAll('.opts button').forEach(b=>b.onclick=()=>{p[b.dataset.n]++;i++;go();T.querySelector('button').focus({preventScroll:true})})}
+ else{const r=R[p.indexOf(Math.max(...p))];T.innerHTML=`<p style="margin:0 0 16px">Senin ölüm biçimin</p><div class="time">${r[0]}</div><p>${r[1]}</p><button class="btn">Baştan başla</button>`;T.querySelector('button').onclick=()=>{i=0;p=[0,0,0,0];go()}}};go()}
+
+/* Obruk: bütün pozlar tek fonksiyondan çıkıyor */
+{const E=id=>document.getElementById(id),st=E('stage'),S=(id,v)=>E(id).setAttribute('transform',v),cl=(v,a=0,b=1)=>Math.max(a,Math.min(b,v)),ea=(t,a,b)=>{const k=cl((t-a)/(b-a));return k*k*(3-2*k)};
+for(let i=0;i<46;i++)E('stars').insertAdjacentHTML('beforeend',`<circle cx="${(i*263+40)%1200}" cy="${(i*97+20)%235}" r="${1.4+i%3*.7}"/>`);
+let act='',a0=0,film=0,look=[0,0],vis=false,raf=0;const DUR={wave:2400,jump:1500,dance:5200,sleep:6000};
+const CAP=[[0,'Gece oldu, Obruk sürüsünü sayıyor: bir'],[4.2,'Gökten bir kor düştü'],[7.6,'Topak daha önce hiç ısınmamıştı'],[10.6,'Obruk koru göğe kaldırdı'],[13.6,'Dönüş yolunu bu kez ikisi de görüyor']];
+const frame=n=>{raf=0;const t=n/1000,b=Math.sin(t*2);let x=520,y=0,sx=1,sy=1+b*.008,rot=0,aL=14,aR=-10,hd=b*1.2,eye=1,walk=0,lx=745,ly=0,lr=0,ex=0,ey=0,eo=0,held=0,li=0;
+ if((t%4.3)<.13)eye=.1;const k=(n-a0)/(DUR[act]||1);if(act&&k>=1){act='';E('cap').textContent='İmleci gezdir, gözüyle seni izler'}
+ const q=Math.sin(cl(k)*Math.PI);
+ if(act=='wave'){const u=Math.min(1,q*2.4);aL=14+u*(128+Math.sin(t*13)*18);hd+=u*6}
+ if(act=='jump'){if(k<.22){const u=Math.sin(k/.22*Math.PI/2);sy=1-.2*u;sx=1+.12*u}else if(k<.72){const u=(k-.22)/.5;y=-Math.sin(u*Math.PI)*120;sy=1.08;sx=.95;aL=14+90*Math.sin(u*Math.PI)}else{const u=(k-.72)/.28,z=Math.exp(-u*4)*Math.cos(u*13);sy=1-.18*z;sx=1+.1*z;ly=-Math.abs(Math.sin(u*Math.PI))*26*(1-u)}}
+ if(act=='dance'){const u=Math.min(1,q*3),w=t*7;rot=Math.sin(w)*7*u;x+=Math.sin(w/2)*46*u;aL=14+u*(70+Math.sin(w)*45);aR=-10-u*18*Math.sin(w);hd=-rot*1.4;walk=u;ly=-Math.abs(Math.sin(w))*24*u;lr=Math.sin(w)*8*u}
+ if(act=='sleep'){const u=Math.min(1,q*3);hd=u*13;eye=1-u*.93;sy=1-u*.04+Math.sin(t*1.5)*.014;rot=u*3;ly=u*6}
+ if(film){const f=(n-film)/1000;if(f>16.5){film=0;E('film').textContent='Kısa filmi tekrar oynat';E('cap').textContent='İmleci gezdir, gözüyle seni izler'}else{
+  const c=CAP.filter(r=>f>=r[0]).pop()[1];if(E('cap').textContent!=c)E('cap').textContent=c;
+  x=-160+580*ea(f,0,4)+130*ea(f,5.6,7.2)+900*ea(f,13.4,16.4);const mv=(f<3.9)||(f>5.7&&f<7.1)||(f>13.5);walk=mv?1:0;lx=x-190+(f>7.2?430*ea(f,7.6,9):0)-(f>13.4?430*ea(f,13.4,14.6):0);
+  if(f>1.6&&f<3.4)rot=0;const fall=cl((f-4.2)/1.3);ex=690;ey=-30+500*fall*fall;eo=f>4.2&&f<7.7?1:0;if(f>4.2&&f<5.6)hd=-9;
+  const bend=ea(f,7.1,7.7)-ea(f,7.9,8.5);rot+=bend*13;aL=14-bend*60;held=f>7.7?1:0;const up=ea(f,10.6,11.8)-ea(f,13,13.8);aL+=up*150;li=ea(f,5.3,5.8)*.35+up*.55;if(f>9&&f<10.6)ly=-Math.abs(Math.sin((f-9)*6))*34}}
+ const w=t*9,f1=walk*Math.max(0,Math.sin(w))*16,f2=walk*Math.max(0,-Math.sin(w))*16;if(walk){rot+=Math.sin(w)*2;y-=Math.abs(Math.cos(w))*4}
+ S('ob',`translate(${x} ${500+y}) rotate(${rot}) scale(${sx} ${sy})`);S('fL',`translate(0 ${-f1})`);S('fR',`translate(0 ${-f2})`);
+ S('aL',`translate(-108 -160) rotate(${aL})`);S('aR',`translate(112 -160) rotate(${aR})`);S('staff',`translate(0 14) rotate(${-aR})`);S('head',`rotate(${hd} 0 -190)`);
+ S('eye',`translate(0 ${-245*(1-eye)}) scale(1 ${eye})`);S('pup',`translate(${look[0]*6} ${look[1]*4})`);S('iris',`translate(${look[0]*18} ${look[1]*6})`);S('pup',`translate(${look[0]*23} ${look[1]*9})`);
+ if(film)lr+=walk*Math.sin(w*1.3)*4;S('lamb',`translate(${lx} ${520+ly}) rotate(${lr})`);E('ember').setAttribute('opacity',eo);S('ember',`translate(${ex} ${ey})`);
+ E('held').setAttribute('opacity',held);E('light').setAttribute('opacity',li);E('light').setAttribute('cx',eo?ex:x);
+ if(vis&&(!calm||act||film))raf=requestAnimationFrame(frame)};
+const kick=()=>raf||(raf=requestAnimationFrame(frame));
+new IntersectionObserver(e=>{vis=e[0].isIntersecting;vis&&kick()}).observe(st);
+addEventListener('pointermove',e=>{if(!vis)return;const r=E('head').getBoundingClientRect(),dx=e.clientX-r.left-r.width/2,dy=e.clientY-r.top-r.height*.65,l=Math.hypot(dx,dy)||1,m=Math.min(1,l/160);look=[dx/l*m,dy/l*m];calm&&kick()});
+const SAY={wave:'Obruk selam veriyor',jump:'Testi kırılmasın diye alçaktan zıplıyor',dance:'Topak ritmi kaçırıyor, Obruk fark etmiyor',sleep:'Sürüyü saydı, bir, uyudu'};
+document.querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>{film=0;act=b.dataset.a;a0=performance.now();E('cap').textContent=SAY[act];kick()});
+E('film').onclick=()=>{act='';film=performance.now();E('film').textContent='Baştan oynat';kick()};frame(1000);
+
+/* kor topla */
+const c=E('gc'),g=c.getContext('2d'),W=900;let H=450,px=450,to=450,run=0,last=0,sc=0,rec=0,it=[],nx=0,key=0,pop=[],im=null;
+const clone=E('ob').cloneNode(true);clone.setAttribute('transform','translate(180 425)');load('data:image/svg+xml,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="360" height="440" viewBox="0 0 360 440">${new XMLSerializer().serializeToString(clone)}</svg>`)).then(i=>{im=i;paint()});
+const fit=()=>{const r=c.clientWidth/W*Math.min(devicePixelRatio||1,2);H=W*c.clientHeight/c.clientWidth;c.width=W*r;c.height=H*r;g.setTransform(r,0,0,r,0,0);paint()};
+const paint=()=>{g.fillStyle='#123f42';g.fillRect(0,0,W,H);g.fillStyle='#1b5552';g.beginPath();g.moveTo(0,H-130);[[180,-190],[380,-140],[600,-210],[760,-150],[900,-180]].forEach(p=>g.lineTo(p[0],H+p[1]));g.lineTo(W,H);g.lineTo(0,H);g.fill();g.fillStyle='#e8dbc0';g.fillRect(0,H-56,W,56);
+ for(const o of it){g.save();g.translate(o.x,o.y);if(o.k){g.rotate(o.r);g.fillStyle='#fffaf0';g.beginPath();[[-15,6],[-6,-17],[13,-11],[16,9],[0,17]].forEach(p=>g.lineTo(p[0],p[1]));g.fill()}else{g.fillStyle='#ffd27a55';g.beginPath();g.arc(0,0,22,0,7);g.fill();g.fillStyle='#ffd27a';g.beginPath();g.arc(0,0,11,0,7);g.fill()}g.restore()}
+ if(im){g.save();g.translate(px,H-22);g.rotate((to-px)*.0009+(run?Math.sin(last/90)*.02:0));g.drawImage(im,-74,-175,147,180);g.restore()}
+ g.font='600 30px Archivo,Arial';g.textAlign='center';for(const p of pop){g.globalAlpha=p.l;g.fillStyle=p.v>0?'#ffd27a':'#fff';g.fillText(p.v>0?'+1':'−2',p.x,p.y)}g.globalAlpha=1};
+const tick=n=>{const d=Math.min(40,n-last)/16.7,s=(n-run)/1000;last=n;to=cl(to+key*13*d,70,W-70);px+=(to-px)*Math.min(1,.2*d);
+ if(n>nx){it.push({x:50+Math.random()*(W-100),y:-20,v:3+s*.11+Math.random()*1.6,k:Math.random()<.26+s*.006,r:Math.random()*6});nx=n+620-s*11}
+ it=it.filter(o=>{o.y+=o.v*d;o.r+=.05*d;if(Math.abs(o.x-px)<58&&o.y>H-165&&o.y<H-40){const v=o.k?-2:1;sc=Math.max(0,sc+v);pop.push({x:o.x,y:o.y-20,v,l:1});return false}return o.y<H-40});pop=pop.filter(p=>(p.y-=1.4*d,(p.l-=.03*d)>0));
+ E('gs').textContent=Math.max(0,Math.ceil(30-s))+' saniye, '+sc+' kor';paint();
+ if(s<30)requestAnimationFrame(tick);else{run=0;it=[];pop=[];rec=Math.max(rec,sc);E('gs').textContent=sc+' kor topladın, rekorun '+rec;E('gb').textContent='Bir daha oyna';E('gb').disabled=false;paint()}};
+E('gb').onclick=()=>{if(run)return;run=last=nx=performance.now();sc=0;it=[];E('gb').disabled=true;E('gb').textContent='Oyun sürüyor';c.focus({preventScroll:true});requestAnimationFrame(tick)};
+c.onpointermove=c.onpointerdown=e=>{const r=c.getBoundingClientRect();to=cl((e.clientX-r.left)/r.width*W,70,W-70);if(!run){px=to;paint()}};
+c.onkeydown=e=>{const k={ArrowLeft:-1,ArrowRight:1}[e.key];if(k){key=k;e.preventDefault()}};c.onkeyup=c.onblur=()=>key=0;addEventListener('resize',fit);fit()}
+</script></body></html>
